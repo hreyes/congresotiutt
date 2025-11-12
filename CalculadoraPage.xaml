@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SimpsonsApp.CalculadoraPage"
+             xmlns:vm = "clr-namespace:SimpsonsApp.ViewModel"
+             x:DataType="vm:CalculadoraViewModel">
+    <ContentPage.Content>
+        <Grid RowDefinitions="Auto, Auto, Auto, Auto" 
+              ColumnDefinitions="Auto, Auto, Auto, Auto"
+              Padding="10"
+              RowSpacing="10"
+              ColumnSpacing="10">
+
+            <Entry Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="4"
+                   Placeholder="Ingrese un número"
+                   Text="{Binding NumberOne, Mode=TwoWay}"
+                   Keyboard="Numeric"/>
+
+            <Entry Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="4"
+                   Placeholder="Ingrese otro número"
+                   Text="{Binding NumberTwo, Mode=TwoWay}"
+                   Keyboard="Numeric"/>
+
+            <Button Grid.Row="2" Grid.Column="0" Text="Sumar" Command="{Binding SumCommand}"/>
+            <Button Grid.Row="2" Grid.Column="1" Text="Restar" Command="{Binding SubtractCommand}"/>
+            <Button Grid.Row="2" Grid.Column="2" Text="Multiplicar" Command="{Binding MultiplyCommand}"/>
+            <Button Grid.Row="2" Grid.Column="3" Text="Dividir" Command="{Binding DivideCommand}"/>
+              
+            
+        </Grid>
+    </ContentPage.Content>
+</ContentPage>
