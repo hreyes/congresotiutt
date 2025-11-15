@@ -7,6 +7,7 @@ public static class ViewModelRegister
         builder.Services.AddTransient<HolaViewModel>();
         builder.Services.AddTransient<CalculadoraViewModel>();
         builder.Services.AddTransient<CharactersViewModel>();
+        builder.Services.AddTransient<CharacterViewModel>();
         return builder;
     }
 }

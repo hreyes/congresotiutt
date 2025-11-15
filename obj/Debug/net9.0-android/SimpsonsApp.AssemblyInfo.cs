@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SimpsonsApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+214fdf54ff80b0151e54d8962ba9cc0814fedc45")]
 [assembly: System.Reflection.AssemblyProductAttribute("SimpsonsApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SimpsonsApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

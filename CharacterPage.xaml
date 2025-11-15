@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Name="ThisPage"
+             x:Class="SimpsonsApp.CharacterPage"
+             xmlns:vm="clr-namespace:SimpsonsApp.ViewModel"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:m="clr-namespace:SimpsonsApp.Models"
+             x:DataType="vm:CharacterViewModel" 
+             Title="{Binding Character.Name}">
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior
+            x:Name="EventToCommandBehavior"
+            BindingContext="{Binding Path=BindingContext, Source={x:Reference ThisPage}, x:DataType=vm:CharacterViewModel}"
+            Command="{Binding Path=AppearingCommand, x:DataType=vm:CharacterViewModel}"
+            EventName="Appearing" />
+    </ContentPage.Behaviors>
+    
+    <ContentPage.Content>
+       <StackLayout>
+           <Image Source="{Binding Character.ImageUrl}"></Image>
+           <Label  Text="{Binding Character.Age}" FontSize="30" VerticalOptions="Center" HorizontalOptions="Center"/>
+           <Label Text="{Binding Character.Occupation}" FontSize="20" VerticalOptions="Center" HorizontalOptions="Center"/>
+       </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

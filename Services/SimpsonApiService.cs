@@ -33,9 +33,6 @@ public class SimpsonApiService : ISimpsonApi
         }
         catch (Exception ex)
         {
-            // Log the exception for debugging
-            Console.WriteLine($"Error fetching characters: {ex.Message}");
-
             return new CharactersResponse
             {
                 Count = 0,
@@ -44,6 +41,18 @@ public class SimpsonApiService : ISimpsonApi
                 Pages = 0,
                 Results = new List<Character>()
             };
+        }
+    }
+
+    public async Task<Character> GetCharacter(int id)
+    {
+        try
+        {
+            return await _api.GetCharacter(id);
+        }
+        catch (Exception ex)
+        {
+            return await Task.FromResult<Character>(null);
         }
     }
 }

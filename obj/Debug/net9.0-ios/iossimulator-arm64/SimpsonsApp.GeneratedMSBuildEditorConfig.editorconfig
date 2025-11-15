@@ -42,6 +42,12 @@ build_metadata.AdditionalFiles.ManifestResourceName = SimpsonsApp.CalculadoraPag
 build_metadata.AdditionalFiles.TargetPath = CalculadoraPage.xaml
 build_metadata.AdditionalFiles.RelativePath = CalculadoraPage.xaml
 
+[/Users/hreyes/Documents/Projects/SimpsonsApp/CharacterPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = SimpsonsApp.CharacterPage.xaml
+build_metadata.AdditionalFiles.TargetPath = CharacterPage.xaml
+build_metadata.AdditionalFiles.RelativePath = CharacterPage.xaml
+
 [/Users/hreyes/Documents/Projects/SimpsonsApp/CharactersPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = SimpsonsApp.CharactersPage.xaml

@@ -10,18 +10,27 @@ namespace SimpsonsApp.ViewModel;
 public partial class CharactersViewModel(ISimpsonApi apiService): ObservableObject
 {
     private int _pagination;
-    private readonly ISimpsonApi _apiService = apiService;
+
     [ObservableProperty]
     private ObservableCollection<Character> characters = new();
+    [ObservableProperty]
+    private Character selectedCharacter;
 
     [RelayCommand]
-    public async Task AppearingAsync()
+    private async Task AppearingAsync()
     {
         _pagination = 0;
         Characters?.Clear();
         await LoadMoreCharactersAsync();
-
     }
+
+    [RelayCommand]
+    private async Task CharacterSelectedAsync()
+    {
+        await Shell.Current.GoToAsync($"{nameof(CharacterPage)}?Id={SelectedCharacter.Id}");
+        SelectedCharacter = null;
+    }
+    
     [RelayCommand]
     public async Task LoadMoreCharactersAsync()
     {
@@ -39,7 +48,7 @@ public partial class CharactersViewModel(ISimpsonApi apiService): ObservableObje
 
     private async Task Get(int pagination)
     {
-        var charactersResponse = await _apiService.GetCharacters(pagination);
+        var charactersResponse = await apiService.GetCharacters(pagination);
         if (charactersResponse.Results.Count == 0)
         {
             await Application.Current.MainPage.DisplayAlert("Atención", "No hay más personajes para cargar.", "Aceptar");

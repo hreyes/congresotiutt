@@ -4,11 +4,24 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:SimpsonsApp"
+    FlyoutBehavior="Flyout"
     Title="SimpsonsApp">
 
     <ShellContent
         Title="Home"
-        ContentTemplate="{DataTemplate local:CharactersPage}"
+        ContentTemplate="{DataTemplate local:MainPage}"
         Route="MainPage" />
 
+    <FlyoutItem Title="Grid">
+        <ShellContent ContentTemplate="{DataTemplate local:GridsPage}"  Title ="Grid"/>
+    </FlyoutItem>
+    <FlyoutItem Title="Hola">
+        <ShellContent ContentTemplate="{DataTemplate local:HolaPage}"  Title ="Hola"/>
+    </FlyoutItem>
+    <FlyoutItem Title="Calculadora">
+        <ShellContent ContentTemplate="{DataTemplate local:CalculadoraPage}"  Title ="Calculadora"/>
+    </FlyoutItem>
+    <FlyoutItem Title="Simpsons">
+        <ShellContent ContentTemplate="{DataTemplate local:CharactersPage}"  Title ="Simpsons"/>
+    </FlyoutItem>
 </Shell>

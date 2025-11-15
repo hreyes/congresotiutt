@@ -22,6 +22,8 @@
         ItemsLayout="VerticalList"
         ItemsSource="{Binding Characters, Mode=TwoWay}"
         RemainingItemsThreshold="5"
+        SelectedItem="{Binding SelectedCharacter, Mode=TwoWay}"
+        SelectionChangedCommand="{Binding CharacterSelectedCommand}"
         RemainingItemsThresholdReachedCommand="{Binding LoadMoreCharactersCommand}"
         SelectionMode="Single">
         <CollectionView.EmptyView>
